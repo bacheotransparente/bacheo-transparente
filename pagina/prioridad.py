@@ -186,7 +186,6 @@ def calcular(b, pts, R=RADIO, k_mm=1.0,k_tro=1.0, k_rtp=1.0, offset="promedio"):
         out["prioridad_0_1"] = (area - area.min()) / rng
     else:
         out["prioridad_0_1"] = 0.0
-    out["prioridad_0_1"] = (area - area.min()) / rng if rng > 0 else 0.0
     out["ranking"] = out.area_con_signo.rank(ascending=False, method="min").astype(int)
     out = out.sort_values("ranking").reset_index(drop=True)
     info = dict(R=R, a=a, b=b2, c=c, integral_g=integral_g, promedio_exposicion=E_tot.mean(),
