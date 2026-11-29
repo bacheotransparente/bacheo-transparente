@@ -1,5 +1,4 @@
 # CONEXION CON GOOGLE SHEETS
-
 # Conecta con google sheets
 from googleapiclient.discovery import build
 # Utiliza una llave de acceso para ingresar a la cuenta
@@ -108,5 +107,6 @@ def actualizar_presupuesto(sistema, costo_final):
     gastos_acumulados_actualizados = (gastos_acumulados_actuales + float(costo_final))
     # Guardar el nuevo total en Google Sheets
     hojas_calculo.values().update(spreadsheetId=ID_archivo,range="Presupuesto!B2",valueInputOption="USER_ENTERED",body={"values": [[gastos_acumulados_actualizados]]}).execute()
+
 
 

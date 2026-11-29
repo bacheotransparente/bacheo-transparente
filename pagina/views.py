@@ -11,6 +11,8 @@ import geopandas as gpd
 from shapely.geometry import Point
 # Permite utilizar el numero pi para calcular areas ovaladas
 import math
+# Importa la funcion que calcula y actualiza las prioridades
+from .prioridad import recalcular_prioridades
 import requests
 from django.http import HttpResponse
 
@@ -153,6 +155,8 @@ def a_confirmados (request):
         # Transfiere el bache a otro archivo de google sheets
         movido = general.transferir_bache(id_bache, destino, "Confirmados", "Confirmado")
         if movido:
+            # Calcula nuevamente las prioridades de la institucion correspondiente
+            recalcular_prioridades(encargado)
             # Si la profundidad es mayor o igual a 7.6
             if float(profundidad) >= 7.6:
                 return render(request, "pagina/revisar-administrativos.html")
