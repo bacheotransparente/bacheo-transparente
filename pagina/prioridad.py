@@ -56,6 +56,11 @@ def leer_baches(sistema):
     # Convierte las coordenadas en numeros
     b["latitud"] = pd.to_numeric(b["latitud"],errors="coerce")
     b["longitud"] = pd.to_numeric(b["longitud"],errors="coerce")
+    # Elimina los baches que no tengan coordenadas
+    b = b.dropna(subset=["latitud", "longitud"])
+    # Comprueba que las coordenadas sean validas
+    b = b[b["latitud"].between(-90, 90)]
+    b = b[b["longitud"].between(-180, 180)]
     # Elimina las filas que no tengan identificador
     b = b[b["id"].astype(str).str.strip() != ""]
     return b.reset_index(drop=True)
@@ -100,8 +105,14 @@ def leer_puntos(ruta, incluir_outlier=False):
         "lat": r[_col(r, "lat")], "lon": r[_col(r, "longitud", "lingitud")], "afluencia": r[_col(r, "afluen")],
     }))
     p = pd.concat(partes, ignore_index=True)
-    # Convierte las coordenadas y la afluencia en valores numericos
-    for columna in ["lat", "lon", "afluencia"]:p[columna] = pd.to_numeric(p[columna],errors="coerce")
+    # Convierte coordenadas y afluencia a numeros
+    for columna in ["lat", "lon", "afluencia"]:
+        p[columna] = pd.to_numeric(p[columna], errors="coerce")
+    # Elimina puntos sin coordenadas o afluencia
+    p = p.dropna(subset=["lat", "lon", "afluencia"])
+    # Elimina coordenadas incorrectas
+    p = p[p["lat"].between(-90, 90)]
+    p = p[p["lon"].between(-180, 180)]
     # Peso por punto: Metro/Metrobús = su afluencia; Trolebús/RTP = afluencia del servicio / puntos del servicio
     n_serv = p.groupby(["modo", "servicio"])["afluencia"].transform("size")
     p["w"] = np.where(p.modo.isin(["Metro", "Metrobus"]), p.afluencia, p.afluencia / n_serv)
@@ -169,7 +180,12 @@ def calcular(b, pts, R=RADIO, k_mm=1.0,k_tro=1.0, k_rtp=1.0, offset="promedio"):
         expo_metro_metrobus=E_modo["mm"], expo_trolebus=E_modo["tro"], expo_rtp=E_modo["rtp"],
         exposicion_total=E_tot, area_con_signo=area,
     )
+    # Calcula la prioridad de cada bache
     rng = area.max() - area.min()
+    if rng > 0:
+        out["prioridad_0_1"] = (area - area.min()) / rng
+    else:
+        out["prioridad_0_1"] = 0.0
     out["prioridad_0_1"] = (area - area.min()) / rng if rng > 0 else 0.0
     out["ranking"] = out.area_con_signo.rank(ascending=False, method="min").astype(int)
     out = out.sort_values("ranking").reset_index(drop=True)
