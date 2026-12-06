@@ -1,12 +1,12 @@
-# MODELO DE PRIORIZACIÓN DE BACHES
+# MODELO DE PRIORIZACION DE BACHES
 
 # Permite trabajar con rutas de archivos
 import os
-# Permite realizar operaciones matemáticas
+# Permite realizar operaciones matematicas
 import numpy as np
 # Permite organizar los datos en tablas
 import pandas as pd
-# Importa las conexiones existentes de Google Sheets
+# Importa las conexiones existentes de google sheets
 from .conexion_sheets import (ID_alcaldia,ID_SOBSE,leer_reportes,buscar_fila,hojas_calculo)
 # Importa los encabezados de las hojas
 from .Lista_enlazada import COLUMNAS
