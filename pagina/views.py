@@ -312,13 +312,14 @@ def consultar_reporte(request):
                 # Recorre los reportes desde la fila 1
                 for fila in datos[1:]:
                     if fila[encabezados.index("ID")] == id_bache:
+                        posicion_estado = encabezados.index("Estado")
+                        if "Ultima actualizacion" in encabezados:
+                            posicion_fecha = encabezados.index("Ultima actualizacion")
+                        else:
+                            posicion_fecha = encabezados.index("Fecha")
                         resultado = {
-                            "estado": fila[encabezados.index("Estado")],
-                            "actualizacion": (
-                                fila[encabezados.index("Ultima actualizacion")]
-                                if "Ultima actualizacion" in encabezados
-                                else fila[encabezados.index("Fecha")]
-                            )
+                            "estado": fila[posicion_estado],
+                            "actualizacion": fila[posicion_fecha]
                         }
                         break
                 if resultado:
