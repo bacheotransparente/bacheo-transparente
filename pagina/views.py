@@ -313,10 +313,10 @@ def consultar_reporte(request):
                 for fila in datos[1:]:
                     if fila[encabezados.index("ID")] == id_bache:
                         posicion_estado = encabezados.index("Estado")
-                        if "Ultima actualizacion" in encabezados:
-                            posicion_fecha = encabezados.index("Ultima actualizacion")
-                        else:
+                        if pestana == "Por confirmar":
                             posicion_fecha = encabezados.index("Fecha")
+                        else:
+                            posicion_fecha = encabezados.index("Ultima actualizacion")
                         resultado = {
                             "estado": fila[posicion_estado],
                             "actualizacion": fila[posicion_fecha]
