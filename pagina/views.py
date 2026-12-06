@@ -308,7 +308,7 @@ def consultar_reporte(request):
                 if not datos:
                     continue
                 # Obtiene los encabezados
-                encabezados = datos[0]
+                encabezados = COLUMNAS[pestana]
                 # Recorre los reportes desde la fila 1
                 for fila in datos[1:]:
                     if fila[encabezados.index("ID")] == id_bache:
