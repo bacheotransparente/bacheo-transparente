@@ -29,7 +29,7 @@
              min-height: 76px; /*Altura mínima de la barra*/
              display: flex;
              gap: 24px; /*Espacio mínimo entre el logo y el menú*/
-             margin-bottom: 130px;
+             margin-bottom: 80px;
          }
              .logo{
                   font-weight: 700; /*Grosor de la letra: 700 es negritas*/
@@ -58,8 +58,33 @@
              align-items: center; /*Centra verticalmente*/
              padding: 20px 40px; /* Espacio interior*/
          }
+         .seccion-principal h1 {
+                    color: #9E0757;
+                    font-size: 16px;
+                    font-weight: 600;
+                    margin-bottom: 12px;
+                }
+                    .seccion-principal h2 {
+                        color: #102B50;
+                        font-family: "Playfair Display", Georgia, serif;
+                        font-size: 35px;
+                        margin-bottom: 12px;
+                    }
+                    .seccion-principal p{
+                        color: #687B9B;
+                        font-size: 16px;
+                        opacity: 0.85; /*Lo vuelve 15% transparente, para que se vea más tenue*/
+                        margin-bottom:15px;
+                    }
          .tarjeta{
-             width: 100%; /*Ocupa todo el ancho disponible*/
+             padding: 18px 15px;
+             margin-bottom: 25px;
+             width: 100%;
+             max-width: 1100px;
+             margin: 0 auto 35px;
+             border: 1px solid #dce3ec;
+             border-radius: 12px;
+             box-shadow: 0 3px 12px rgba(16, 43, 80, 0.08);
          }
              .tarjeta h1 {
                  color: #9E0757;
@@ -71,7 +96,6 @@
                  font-family: "Poppins", sans-serif;
                  margin-bottom: 10px;
                  font-size: 16px;
-                 border-radius: 8px;
                  }
              .tarjeta div{
                  margin-bottom:15px;
@@ -172,8 +196,10 @@
        </nav>
    </header>
           <main class = "seccion-principal">
+              <h1>ACCESO ADMINISTRATIVO</h1>
+              <h2>Validacion</h2>
+              <p> Ingrese los datos solicitados</p>
               <section class="tarjeta"> <!--Primera seccion-->
-                  <h1>ACCESO ADMINISTRATIVO</h1>
                   <div>
                       <label for="Usuario">Usuario</label>
                       <input type="text" id="usuario" required name = "usuario" />
