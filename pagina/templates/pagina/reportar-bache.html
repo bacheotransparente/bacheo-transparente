@@ -49,6 +49,34 @@
                      text-decoration: none; /*Quita el subrayado que los enlaces traen por defecto*/
                      font-size: 15px; /*Tamaño de letra*/
                  }
+         .panel {
+             padding: 18px 15px;
+             margin-bottom: 25px;
+             width: 100%;
+             max-width: 1100px;
+             margin: 0 auto 35px;
+             border: 1px solid #dce3ec;
+             border-radius: 12px;
+             box-shadow: 0 3px 12px rgba(16, 43, 80, 0.08);
+         }
+         .panel div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .panel label {
+            font-size: 14px;
+        }
+        .panel input {
+            width: 100%;
+            max-width: 300px;
+            font-size: 14px;
+            padding: 10px;
+            cursor: pointer;
+        }
          .cuestionario{
              text-align: center;
              justify-content: center; /*Centra horizontalmente*/
@@ -56,18 +84,27 @@
              padding: 40px 20px;
              flex-direction: column;
          }
-             .cuestionario h1{
-                 color: #F9AA19;
-                 font-family: 'Playfair Display', Georgia, serif;
-                 font-weight: 800;
-                 font-size: 35px;
-                 margin-bottom: 30px;
-             }
+             .cuestionario h1 {
+                    color: #9E0757;
+                    font-size: 16px;
+                    font-weight: 600;
+                    margin-bottom: 12px;
+                }
+                    .cuestionario h2 {
+                        color: #102B50;
+                        font-family: "Playfair Display", Georgia, serif;
+                        font-size: 35px;
+                        margin-bottom: 12px;
+                    }
+                    .cuestionario p{
+                        color: #687B9B;
+                        font-size: 16px;
+                        opacity: 0.85; /*Lo vuelve 15% transparente, para que se vea más tenue*/
+                    }
                  .cuestionario input{
                      font-family: "Poppins", sans-serif;
                      margin-bottom: 10px;
                      font-size: 16px;
-                     border-radius: 8px;
                  }
              .cuestionario div{
                  margin-bottom: 11.5px;
@@ -183,10 +220,13 @@
     <form method="POST" action="{% url 'guardar_reporte' %}">
     {% csrf_token %}
     <main class = "cuestionario">
-        <h1>CUESTIONARIO</h1>
+        <h1>REPORTAR BACHE</h1>
+        <h2>Cuestionario</h2>
+        <p> Responde las siguientes preguntas</p>
         {% if mensaje %}
             <p>{{ mensaje }}</p>
         {% endif %}
+        <section class="panel">
         <div>
             <label for="fecha">Fecha</label>
             <input type="date" id="fecha" required name = "fecha" />
@@ -217,6 +257,7 @@
         </div>
         <button class = "boton-borrar" type="reset">Borrar</button>
         <button class = "boton-enviar" type="submit">Enviar</button>
+        </section>
     </main>
     </form>
     <footer class = "pie-pagina">Alcaldía Miguel Hidalgo · Bacheo transparente</footer>
