@@ -29,7 +29,7 @@
              min-height: 76px; /*Altura mínima de la barra*/
              display: flex;
              gap: 24px; /*Espacio mínimo entre el logo y el menú*/
-             margin-bottom: 80px;
+             margin-bottom: 60px;
          }
              .logo{
                   font-weight: 700; /*Grosor de la letra: 700 es negritas*/
@@ -93,12 +93,19 @@
                  margin-bottom: 30px; /*Espacio debajo, antes del párrafo*/
              }
              .tarjeta input{
-                 font-family: "Poppins", sans-serif;
-                 margin-bottom: 10px;
-                 font-size: 16px;
-                 }
+                 width: 100%;
+                 max-width: 300px;
+                 font-size: 14px;
+                 padding: 10px;
+                 cursor: pointer;
+             }
              .tarjeta div{
-                 margin-bottom:15px;
+                 display: flex;
+                 flex-direction: column;
+                 align-items: center;
+                 gap: 5px;
+                 width: 100%;
+                 margin-bottom: 15px;
              }
              .boton-entrar{
                  font-family: "Poppins", sans-serif;
