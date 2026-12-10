@@ -180,8 +180,7 @@ def a_rechazados (request):
             # Mueve el reporte a en reparacion
         movido = general.mover_bache(id_bache, "Rechazados", "Rechazado", fecha = fecha)
         if movido:
-            return render(request, "pagina/revisar-administrativos.html")
-        return render(request, "pagina/decision-registrada.html", )
+            return render(request, "pagina/decision-registrada.html", )
 
 # PASAR UN REPORTE DE CONFIRMADOS A EN REPARACION
 
@@ -334,6 +333,8 @@ def consultar_reporte(request):
                     if fila[encabezados.index("ID")] == id_bache:
                         posicion_estado = encabezados.index("Estado")
                         if pestana == "Por confirmar":
+                            posicion_fecha = encabezados.index("Fecha")
+                        elif pestana == "Rechazados":
                             posicion_fecha = encabezados.index("Fecha")
                         else:
                             posicion_fecha = encabezados.index("Ultima actualizacion")
