@@ -210,19 +210,19 @@
             <h2>Por confirmar</h2>
             <p> Verifica la existencia de los reportes ciudadanos antes de aceptarlos o rechazarlos</p>
         </section>
-        <section class="panel">
-            <h1>REGISTRAR DECISION</h1>
             <a href="https://docs.google.com/spreadsheets/d/1YUM0vvmvemZrzFdinXMIXJ3dcyWe6yM3yS_Pjn3j2xU/edit?usp=sharing"
                target="_blank" class="enlace-sheets">Consultar en Google Sheets</a>
+        <section class="panel">
+            <h1>REGISTRAR DECISION</h1>
             <form method="POST" action="{% url 'a_confirmados' %}">
-                {% csrf_token %}>
+                {% csrf_token %}
             <div>
-                <label for="fecha">Fecha</label>
-                <input type="date" id="fecha" required name = "fecha" />
+                <label for="fecha-aceptar">Fecha</label>
+                <input type="date" id="fecha-aceptar" required name = "fecha" />
             </div>
             <div>
-                <label for="ID">ID del reporte</label>
-                <input type="text" id="ID" required name = "ID" />
+                <label for="ID-aceptar">ID del reporte</label>
+                <input type="text" id="ID-aceptar" required name = "ID" />
             </div>
             <div>
                 <label for="largo">Largo (cm)</label>
@@ -252,8 +252,22 @@
                     <option value="2">Ovalada o irregular</option>
                 </select>
             </div>
-            <button class = "boton-aceptar" type="submit" name="accion" value="aceptar">Aceptar</button>
-            <button class = "boton-rechazar" type="submit" name="accion" value="rechazar">Rechazar</button>
+            <button class="boton-aceptar" type="submit">Aceptar</button>
+            </form>
+        </section>
+        <section class="panel">
+            <h1>REGISTRAR DECISION</h1>
+            <form method="POST" action="{% url 'a_rechazados' %}">
+                {% csrf_token %}
+            <div>
+                <label for="fecha-rechazar">Fecha</label>
+                <input type="date" id="fecha-rechazar" required name = "fecha" />
+            </div>
+            <div>
+                <label for="ID-rechazar">ID del reporte</label>
+                <input type="text" id="ID-rechazar" required name = "ID" />
+            </div>
+             <button class="boton-rechazar" type="submit">Rechazar</button>
             </form>
         </section>
     </main>

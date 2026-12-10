@@ -163,6 +163,26 @@ def a_confirmados (request):
             return render(request, "pagina/decision-registrada.html")
         return render(request, "pagina/salio-mal.html")
 
+# PASAR UN REPORTE A RECHAZADOS
+
+def a_rechazados (request):
+    if request.method == "POST":
+        # Se obtiene e ID
+        id_bache = request.POST.get("ID", "")
+        fecha = request.POST.get("fecha", "")
+        # Carga el sistema general
+        general = obtener_sistema("GENERAL")
+        # Busca el reporte en la pestaña por confirmar
+        bache = general.listas["Por confirmar"].buscar(id_bache)
+        # Si el bache no existe
+        if bache is None:
+            return render(request, "pagina/decision-noregistrada.html")
+            # Mueve el reporte a en reparacion
+        movido = general.mover_bache(id_bache, "Rechazados", "Rechazado", fecha = fecha)
+        if movido:
+            return render(request, "pagina/revisar-administrativos.html")
+        return render(request, "pagina/decision-registrada.html", )
+
 # PASAR UN REPORTE DE CONFIRMADOS A EN REPARACION
 
 def a_reparacion(request):

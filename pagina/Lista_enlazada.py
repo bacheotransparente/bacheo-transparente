@@ -150,6 +150,8 @@ class SistemaBaches:
                     bache["Ultima actualizacion"] = fecha
                     bache["Gastos adicionales"] = gastos_adicionales
                     bache["Costo final"] = costo_final
+                if destino == "Rechazados":
+                    bache["Ultima actualizacion"] = fecha
                 # Guarda el reporte en el destino
                 guardado = agregar_reporte(destino, bache,COLUMNAS[destino],self.ID_archivo)
                 # Si se guardo bien

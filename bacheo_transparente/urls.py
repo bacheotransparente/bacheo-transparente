@@ -21,8 +21,9 @@ from django.contrib import admin
 from django.urls import path
 # Permite mostrar pagina de inicio y procesar los reportes
 from pagina.views import inicio, guardar_reporte, presupuesto_transparencia, acceso_administrativo, administrativo, \
-    por_confirmar, confirmados, en_reparacion, reparados, rechazados, a_reparacion, a_reparados, a_confirmados, descargar_reparados, \
-    consultar_reporte
+    por_confirmar, confirmados, en_reparacion, reparados, rechazados, a_reparacion, a_reparados, a_confirmados, \
+    descargar_reparados, \
+    consultar_reporte, a_rechazados
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -43,5 +44,6 @@ urlpatterns = [
     path("descargar_reparados/<str:sistema>/", descargar_reparados, name = "descargar_reparados"),
     path("presupuesto_transparencia", presupuesto_transparencia, name="presupuesto_transparencia"),
     path("consultar_reporte/", consultar_reporte, name="consultar_reporte"),
+    path("a_rechazados", a_rechazados, name = "a_rechazados"),
 ]
 
