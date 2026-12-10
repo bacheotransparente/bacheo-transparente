@@ -328,13 +328,11 @@ def consultar_reporte(request):
                     continue
                 # Obtiene los encabezados
                 encabezados = COLUMNAS[pestana]
-                # Recorre los reportes desde la fila 1
-                for fila in datos[1:]:
+                # Recorre los reportes
+                for fila in datos:
                     if fila[encabezados.index("ID")] == id_bache:
                         posicion_estado = encabezados.index("Estado")
                         if pestana == "Por confirmar":
-                            posicion_fecha = encabezados.index("Fecha")
-                        elif pestana == "Rechazados":
                             posicion_fecha = encabezados.index("Fecha")
                         else:
                             posicion_fecha = encabezados.index("Ultima actualizacion")
