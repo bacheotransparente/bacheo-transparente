@@ -328,8 +328,10 @@ def consultar_reporte(request):
                     continue
                 # Obtiene los encabezados
                 encabezados = COLUMNAS[pestana]
-                # Recorre los reportes
-                for fila in datos:
+                # Recorre los reportes desde la fila 1
+                for fila in datos[1:]:
+                    if not fila:
+                        continue
                     if fila[encabezados.index("ID")] == id_bache:
                         posicion_estado = encabezados.index("Estado")
                         if pestana == "Por confirmar":
